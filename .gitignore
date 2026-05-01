@@ -1,0 +1,16 @@
+# Python dev scripts (not needed for deployment)
+*.py
+__pycache__/
+
+# Planning and notes files
+*.md
+*.txt
+
+# QGIS project file
+*.qgz
+
+# Coursework PDF (personal academic document)
+*.pdf
+
+# macOS metadata
+.DS_Store
