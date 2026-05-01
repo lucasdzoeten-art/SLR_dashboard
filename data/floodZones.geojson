@@ -1,0 +1,277 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "region": "Thames Estuary, UK", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[0.05,51.42],[0.55,51.42],[0.55,51.58],[0.05,51.58],[0.05,51.42]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Thames Estuary, UK", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-0.10,51.38],[0.75,51.38],[0.75,51.60],[-0.10,51.60],[-0.10,51.38]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Thames Estuary, UK", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-0.30,51.34],[0.95,51.34],[0.95,51.62],[-0.30,51.62],[-0.30,51.34]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Thames Estuary, UK", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-0.55,51.28],[1.20,51.28],[1.20,51.65],[-0.55,51.65],[-0.55,51.28]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Rotterdam / Netherlands", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[4.20,51.78],[4.80,51.78],[4.80,52.02],[4.20,52.02],[4.20,51.78]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Rotterdam / Netherlands", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[3.90,51.70],[5.10,51.70],[5.10,52.10],[3.90,52.10],[3.90,51.70]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Rotterdam / Netherlands", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[3.50,51.58],[5.50,51.58],[5.50,52.20],[3.50,52.20],[3.50,51.58]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Rotterdam / Netherlands", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[3.10,51.44],[5.90,51.44],[5.90,52.35],[3.10,52.35],[3.10,51.44]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Jakarta, Indonesia", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[106.65,-6.30],[107.10,-6.30],[107.10,-5.95],[106.65,-5.95],[106.65,-6.30]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Jakarta, Indonesia", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[106.50,-6.45],[107.25,-6.45],[107.25,-5.85],[106.50,-5.85],[106.50,-6.45]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Jakarta, Indonesia", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[106.35,-6.60],[107.40,-6.60],[107.40,-5.70],[106.35,-5.70],[106.35,-6.60]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Jakarta, Indonesia", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[106.15,-6.80],[107.60,-6.80],[107.60,-5.55],[106.15,-5.55],[106.15,-6.80]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Bangladesh delta", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[88.80,21.50],[90.80,21.50],[90.80,23.50],[88.80,23.50],[88.80,21.50]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Bangladesh delta", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[88.30,21.00],[91.30,21.00],[91.30,23.80],[88.30,23.80],[88.30,21.00]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Bangladesh delta", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[87.80,20.50],[91.80,20.50],[91.80,24.20],[87.80,24.20],[87.80,20.50]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Bangladesh delta", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[87.20,19.80],[92.30,19.80],[92.30,24.60],[87.20,24.60],[87.20,19.80]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Maldives", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[72.50,3.50],[74.00,3.50],[74.00,5.00],[72.50,5.00],[72.50,3.50]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Maldives", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[72.00,1.50],[74.50,1.50],[74.50,7.50],[72.00,7.50],[72.00,1.50]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Maldives", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[71.50,-1.00],[75.00,-1.00],[75.00,8.20],[71.50,8.20],[71.50,-1.00]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Maldives", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[71.00,-2.50],[75.50,-2.50],[75.50,9.00],[71.00,9.00],[71.00,-2.50]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Miami / South Florida", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-80.50,25.50],[-80.00,25.50],[-80.00,26.10],[-80.50,26.10],[-80.50,25.50]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Miami / South Florida", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-80.70,25.30],[-79.90,25.30],[-79.90,26.30],[-80.70,26.30],[-80.70,25.30]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Miami / South Florida", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-81.00,25.10],[-79.80,25.10],[-79.80,26.70],[-81.00,26.70],[-81.00,25.10]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Miami / South Florida", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-81.50,24.80],[-79.50,24.80],[-79.50,27.20],[-81.50,27.20],[-81.50,24.80]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Nile Delta, Egypt", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[29.50,30.80],[32.00,30.80],[32.00,31.60],[29.50,31.60],[29.50,30.80]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Nile Delta, Egypt", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[29.00,30.40],[32.50,30.40],[32.50,31.80],[29.00,31.80],[29.00,30.40]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Nile Delta, Egypt", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[28.50,30.00],[33.00,30.00],[33.00,32.00],[28.50,32.00],[28.50,30.00]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Nile Delta, Egypt", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[27.80,29.50],[33.80,29.50],[33.80,32.30],[27.80,32.30],[27.80,29.50]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Tuvalu, Pacific", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[178.80,-9.00],[179.50,-9.00],[179.50,-8.20],[178.80,-8.20],[178.80,-9.00]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Tuvalu, Pacific", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[178.50,-9.50],[179.80,-9.50],[179.80,-7.80],[178.50,-7.80],[178.50,-9.50]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Tuvalu, Pacific", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[178.20,-10.00],[180.00,-10.00],[180.00,-7.30],[178.20,-7.30],[178.20,-10.00]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Tuvalu, Pacific", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[177.80,-10.80],[180.00,-10.80],[180.00,-6.50],[177.80,-6.50],[177.80,-10.80]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Mumbai, India", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[72.70,18.80],[73.10,18.80],[73.10,19.30],[72.70,19.30],[72.70,18.80]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Mumbai, India", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[72.55,18.60],[73.20,18.60],[73.20,19.45],[72.55,19.45],[72.55,18.60]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Mumbai, India", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[72.40,18.30],[73.35,18.30],[73.35,19.65],[72.40,19.65],[72.40,18.30]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Mumbai, India", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[72.20,17.90],[73.55,17.90],[73.55,19.90],[72.20,19.90],[72.20,17.90]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Shanghai, China", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[121.00,30.80],[122.00,30.80],[122.00,31.60],[121.00,31.60],[121.00,30.80]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Shanghai, China", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[120.70,30.50],[122.30,30.50],[122.30,31.80],[120.70,31.80],[120.70,30.50]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Shanghai, China", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[120.40,30.10],[122.60,30.10],[122.60,32.10],[120.40,32.10],[120.40,30.10]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Shanghai, China", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[120.00,29.60],[123.00,29.60],[123.00,32.50],[120.00,32.50],[120.00,29.60]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Bangkok, Thailand", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[100.20,13.40],[100.80,13.40],[100.80,14.00],[100.20,14.00],[100.20,13.40]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Bangkok, Thailand", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[100.00,13.10],[101.00,13.10],[101.00,14.20],[100.00,14.20],[100.00,13.10]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Bangkok, Thailand", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[99.70,12.70],[101.30,12.70],[101.30,14.50],[99.70,14.50],[99.70,12.70]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Bangkok, Thailand", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[99.30,12.20],[101.70,12.20],[101.70,14.90],[99.30,14.90],[99.30,12.20]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "New Orleans, USA", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-90.60,29.60],[-89.50,29.60],[-89.50,30.10],[-90.60,30.10],[-90.60,29.60]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "New Orleans, USA", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-91.00,29.30],[-89.00,29.30],[-89.00,30.25],[-91.00,30.25],[-91.00,29.30]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "New Orleans, USA", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-91.50,28.90],[-88.50,28.90],[-88.50,30.50],[-91.50,30.50],[-91.50,28.90]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "New Orleans, USA", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[-92.20,28.40],[-87.80,28.40],[-87.80,30.80],[-92.20,30.80],[-92.20,28.40]]] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "region": "Venice, Italy", "threshold_m": 0.3, "severity": "low" },
+      "geometry": { "type": "Polygon", "coordinates": [[[12.10,45.20],[12.60,45.20],[12.60,45.65],[12.10,45.65],[12.10,45.20]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Venice, Italy", "threshold_m": 0.6, "severity": "medium" },
+      "geometry": { "type": "Polygon", "coordinates": [[[11.80,45.00],[12.90,45.00],[12.90,45.80],[11.80,45.80],[11.80,45.00]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Venice, Italy", "threshold_m": 1.0, "severity": "high" },
+      "geometry": { "type": "Polygon", "coordinates": [[[11.50,44.75],[13.20,44.75],[13.20,46.00],[11.50,46.00],[11.50,44.75]]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "region": "Venice, Italy", "threshold_m": 1.5, "severity": "extreme" },
+      "geometry": { "type": "Polygon", "coordinates": [[[11.00,44.40],[13.60,44.40],[13.60,46.20],[11.00,46.20],[11.00,44.40]]] }
+    }
+  ]
+}

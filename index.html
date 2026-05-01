@@ -203,6 +203,46 @@
       border-radius: 2px;
     }
 
+    /* Play Controls */
+    .play-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-play {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      color: var(--text-main);
+      padding: 7px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .btn-play:hover { background: rgba(0, 0, 0, 0.11); }
+
+    .btn-play.playing {
+      background: rgba(30, 41, 59, 0.1);
+      border-color: rgba(30, 41, 59, 0.3);
+    }
+
+    .play-loop-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+
     /* Mapbox Popup Styling Overrides */
     .mapboxgl-popup-content {
       background: var(--bg-glass) !important;
@@ -253,7 +293,7 @@
       gap: 3px;
     }
 
-    
+
     .chart-container {
       width: 100%;
       height: 120px;
@@ -290,6 +330,46 @@
       justify-content: space-between;
       color: var(--text-muted);
     }
+
+    .legend-flood-gradient {
+      height: 10px;
+      width: 150px;
+      background: linear-gradient(to right, rgba(59,130,246,0.22), rgba(30,58,138,0.65));
+      border: 1px solid rgba(59,130,246,0.35);
+      border-radius: 5px;
+    }
+
+    /* Search / Fly-To */
+    #search-container {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 220px;
+    }
+
+    #search-icon {
+      font-size: 0.85rem;
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+
+    #search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      min-width: 0;
+    }
+
+    #search-input::placeholder { color: var(--text-muted); }
 
     /* Region hover card */
     #hover-card {
@@ -604,6 +684,12 @@
         <span id="year-display">2025</span>
       </div>
       <input type="range" id="year-slider" min="2025" max="2100" value="2025" step="1">
+      <div class="play-controls">
+        <button id="btn-play" class="btn-play" aria-label="Play time-lapse">▶ Play</button>
+        <label class="play-loop-label">
+          <input type="checkbox" id="chk-loop" checked> Loop
+        </label>
+      </div>
     </div>
 
     <button id="btn-science" class="btn-science">📖 About the Science</button>
@@ -617,6 +703,26 @@
       <span>Low</span>
       <span>High</span>
     </div>
+    <div style="margin-top:6px;">Flood Inundation</div>
+    <div class="legend-flood-gradient"></div>
+    <div class="legend-labels">
+      <span>0.3m SLR</span>
+      <span>1.5m SLR</span>
+    </div>
+  </div>
+
+  <!-- Search / Fly-To -->
+  <div id="search-container" class="glass-panel">
+    <div id="search-icon">🔍</div>
+    <input
+      type="text"
+      id="search-input"
+      list="search-datalist"
+      placeholder="Search coastal city…"
+      autocomplete="off"
+      aria-label="Search coastal cities"
+    >
+    <datalist id="search-datalist"></datalist>
   </div>
 
   <!-- Region hover card -->
@@ -630,35 +736,50 @@
 
       <div class="science-section">
         <h3>Introduction</h3>
-        <p>This dashboard is built on output from <strong>Hector v3</strong>, a reduced-complexity global climate model developed by JGCRI. Unlike full Earth System Models that take weeks to run, Hector can simulate a century of climate change in seconds — making it ideal for rapid, large-ensemble scenario testing.</p>
-        <p>Two emission pathways were explored: <strong>SSP1-2.6</strong> (strong mitigation, net-zero by mid-century) and <strong>SSP2-4.5</strong> (middle-of-the-road, moderate policy action). Both are grounded in the IPCC Sixth Assessment Report framework.</p>
+        <p>This dashboard is built on output from <strong>Hector v3</strong>, a reduced-complexity global climate model
+          developed by JGCRI. Unlike full Earth System Models that take weeks to run, Hector can simulate a century of
+          climate change in seconds — making it ideal for rapid, large-ensemble scenario testing.</p>
+        <p>Two emission pathways were explored: <strong>SSP1-2.6</strong> (strong mitigation, net-zero by mid-century)
+          and <strong>SSP2-4.5</strong> (middle-of-the-road, moderate policy action). Both are grounded in the IPCC
+          Sixth Assessment Report framework.</p>
       </div>
 
       <div class="science-section">
         <h3>Parameters Tested</h3>
-        <p>Three key uncertain parameters were varied using <strong>Latin Hypercube Sampling</strong> across 50 ensemble members per scenario:</p>
-        <p><strong>Equilibrium Climate Sensitivity (ECS)</strong> — How much global mean temperature rises per doubling of CO₂ at equilibrium. A higher ECS means more warming for the same emissions.</p>
-        <p><strong>Ocean Heat Diffusivity (OHD)</strong> — Controls how efficiently the deep ocean absorbs and stores heat, affecting both the rate and eventual magnitude of warming.</p>
-        <p><strong>Aerosol Forcing (AF)</strong> — The cooling effect of industrial aerosols (sulphates, black carbon). Greater aerosol forcing partially offsets greenhouse warming in the near-term.</p>
+        <p>Three key uncertain parameters were varied using <strong>Latin Hypercube Sampling</strong> across 50 ensemble
+          members per scenario:</p>
+        <p><strong>Equilibrium Climate Sensitivity (ECS)</strong> — How much global mean temperature rises per doubling
+          of CO₂ at equilibrium. A higher ECS means more warming for the same emissions.</p>
+        <p><strong>Ocean Heat Diffusivity (OHD)</strong> — Controls how efficiently the deep ocean absorbs and stores
+          heat, affecting both the rate and eventual magnitude of warming.</p>
+        <p><strong>Aerosol Forcing (AF)</strong> — The cooling effect of industrial aerosols (sulphates, black carbon).
+          Greater aerosol forcing partially offsets greenhouse warming in the near-term.</p>
         <div class="science-chart-wrap short">
           <canvas id="chart-sensitivity"></canvas>
         </div>
-        <p class="science-chart-caption">Fig. 2 — Relative parameter sensitivity to projected SST warming (normalised). ECS dominates.</p>
+        <p class="science-chart-caption">Fig. 2 — Relative parameter sensitivity to projected SST warming (normalised).
+          ECS dominates.</p>
       </div>
 
       <div class="science-section">
         <h3>History Matching</h3>
-        <p>Each ensemble member was calibrated against the <strong>HadSST.4.1.1.0</strong> observational record (1880–2020), which provides global sea-surface temperature anomalies spanning 140 years.</p>
-        <p>Runs were retained only if their simulated warming trajectory stayed <strong>within ±20% of the observed record</strong> throughout the historical period. This "history matching" step filtered implausible parameter combinations, substantially reducing uncertainty and producing a constrained, physically realistic ensemble.</p>
+        <p>Each ensemble member was calibrated against the <strong>HadSST.4.1.1.0</strong> observational record
+          (1880–2020), which provides global sea-surface temperature anomalies spanning 140 years.</p>
+        <p>Runs were retained only if their simulated warming trajectory stayed <strong>within ±20% of the observed
+            record</strong> throughout the historical period. This "history matching" step filtered implausible
+          parameter combinations, substantially reducing uncertainty and producing a constrained, physically realistic
+          ensemble.</p>
         <div class="science-chart-wrap">
           <canvas id="chart-history"></canvas>
         </div>
-        <p class="science-chart-caption">Fig. 3 — HadSST observed record (dark) with ±20% constraint band (grey). Ensemble members outside the band were excluded.</p>
+        <p class="science-chart-caption">Fig. 3 — HadSST observed record (dark) with ±20% constraint band (grey).
+          Ensemble members outside the band were excluded.</p>
       </div>
 
       <div class="science-section">
         <h3>Results by 2100</h3>
-        <p>After history matching, the constrained ensemble projects the following mean sea-surface temperature anomalies relative to the 1850–1900 pre-industrial baseline:</p>
+        <p>After history matching, the constrained ensemble projects the following mean sea-surface temperature
+          anomalies relative to the 1850–1900 pre-industrial baseline:</p>
         <div class="science-results-grid">
           <div class="science-result-card">
             <div class="scenario-label" style="color: var(--color-ssp2);">SSP2-4.5</div>
@@ -674,8 +795,10 @@
         <div class="science-chart-wrap" style="margin-top: 16px;">
           <canvas id="chart-projections"></canvas>
         </div>
-        <p class="science-chart-caption">Figs. 5 & 6 — Constrained ensemble projections 2025–2100. Shaded band = full uncertainty range (upper/lower).</p>
-        <p style="margin-top: 8px;">These warming projections drive the sea-level rise and population-at-risk estimates shown on the dashboard, using IPCC AR6 thermal expansion and ice-loss relationships.</p>
+        <p class="science-chart-caption">Figs. 5 & 6 — Constrained ensemble projections 2025–2100. Shaded band = full
+          uncertainty range (upper/lower).</p>
+        <p style="margin-top: 8px;">These warming projections drive the sea-level rise and population-at-risk estimates
+          shown on the dashboard, using IPCC AR6 thermal expansion and ice-loss relationships.</p>
       </div>
     </div>
   </div>
@@ -707,13 +830,55 @@
       // Give the ocean a rich blue — light-v11 defaults to grey-blue
       const waterLayers = ['water', 'water-shadow', 'waterway'];
       waterLayers.forEach(id => {
-        try { map.setPaintProperty(id, 'fill-color', '#1a6ba0'); } catch (_) {}
+        try { map.setPaintProperty(id, 'fill-color', '#1a6ba0'); } catch (_) { }
       });
     });
 
     // State
     let currentScenario = 'SSP1-2.6';
     let currentYear = 2025;
+
+    // Playback state
+    let playInterval = null;
+    let playLooping  = true;
+    const PLAY_SPEED_MS = 80; // ms per year step (~6s for 2025→2100)
+
+    // Search / fly-to lookup: display label → { center, zoom, regionName }
+    const SEARCH_REGIONS = {
+      'Thames Estuary':          { center: [-0.10, 51.50],   zoom: 9,  regionName: 'Thames Estuary, UK' },
+      'Rotterdam':               { center: [4.48,  51.93],   zoom: 10, regionName: 'Rotterdam / Netherlands' },
+      'Jakarta':                 { center: [106.85,-6.20],   zoom: 9,  regionName: 'Jakarta, Indonesia' },
+      'Bangladesh':              { center: [89.50, 22.50],   zoom: 7,  regionName: 'Bangladesh delta' },
+      'Maldives':                { center: [73.50,  4.00],   zoom: 6,  regionName: 'Maldives' },
+      'Miami':                   { center: [-80.20, 25.78],  zoom: 9,  regionName: 'Miami / South Florida' },
+      'Nile Delta':              { center: [31.00, 31.00],   zoom: 8,  regionName: 'Nile Delta, Egypt' },
+      'Tuvalu':                  { center: [179.10,-8.50],   zoom: 10, regionName: 'Tuvalu, Pacific' },
+      'Lagos':                   { center: [3.40,   6.45],   zoom: 10, regionName: 'Lagos, Nigeria' },
+      'Tokyo Bay':               { center: [139.70, 35.55],  zoom: 8,  regionName: 'Tokyo Bay, Japan' },
+      'São Paulo Coast':         { center: [-46.30,-23.95],  zoom: 9,  regionName: 'São Paulo Coast, Brazil' },
+      'New York City':           { center: [-74.00, 40.70],  zoom: 9,  regionName: 'New York City, USA' },
+      'Mumbai':                  { center: [72.88,  19.05],  zoom: 9,  regionName: 'Mumbai, India' },
+      'Shanghai':                { center: [121.50, 31.25],  zoom: 8,  regionName: 'Shanghai, China' },
+      'Ho Chi Minh City':        { center: [106.75, 10.80],  zoom: 9,  regionName: 'Ho Chi Minh City, Vietnam' },
+      'Bangkok':                 { center: [100.50, 13.80],  zoom: 9,  regionName: 'Bangkok, Thailand' },
+      'Osaka':                   { center: [135.50, 34.70],  zoom: 9,  regionName: 'Osaka, Japan' },
+      'Alexandria':              { center: [29.95,  31.25],  zoom: 10, regionName: 'Alexandria, Egypt' },
+      'New Orleans':             { center: [-90.00, 29.90],  zoom: 9,  regionName: 'New Orleans, USA' },
+      'Venice':                  { center: [12.33,  45.43],  zoom: 10, regionName: 'Venice, Italy' },
+      'Sydney':                  { center: [151.20,-33.85],  zoom: 9,  regionName: 'Sydney, Australia' },
+      'Cape Town':               { center: [18.42, -33.92],  zoom: 9,  regionName: 'Cape Town, South Africa' },
+      'Buenos Aires':            { center: [-58.40,-34.60],  zoom: 9,  regionName: 'Buenos Aires, Argentina' },
+      'Manila':                  { center: [120.98, 14.60],  zoom: 9,  regionName: 'Manila, Philippines' },
+      'Karachi':                 { center: [67.05,  24.90],  zoom: 9,  regionName: 'Karachi, Pakistan' },
+      'Kolkata':                 { center: [88.40,  22.60],  zoom: 9,  regionName: 'Kolkata, India' },
+      'Singapore':               { center: [103.82,  1.35],  zoom: 10, regionName: 'Singapore' },
+      'Hong Kong':               { center: [114.17, 22.30],  zoom: 10, regionName: 'Hong Kong' },
+      'Vancouver':               { center: [-123.10, 49.25], zoom: 9,  regionName: 'Vancouver, Canada' },
+      'Rio de Janeiro':          { center: [-43.20,-22.90],  zoom: 9,  regionName: 'Rio de Janeiro, Brazil' },
+      'Dubai':                   { center: [55.30,  25.20],  zoom: 9,  regionName: 'Dubai, UAE' },
+      'Incheon':                 { center: [126.70, 37.45],  zoom: 9,  regionName: 'Incheon, South Korea' },
+      'Los Angeles':             { center: [-118.25, 33.95], zoom: 9,  regionName: 'Los Angeles, USA' }
+    };
 
     // UI Elements
     const yearSlider = document.getElementById('year-slider');
@@ -761,6 +926,7 @@
 
       // 3. Update Map Layer (Risk calculation)
       updateMapStyling(meanSST);
+      updateFloodZones(slr);
     }
 
 
@@ -790,6 +956,13 @@
       }
     }
 
+    function updateFloodZones(slr) {
+      if (!map.getLayer('flood-fill')) return;
+      const filter = ['<=', ['get', 'threshold_m'], slr];
+      map.setFilter('flood-fill', filter);
+      map.setFilter('flood-line', filter);
+    }
+
     function lerpColor(hex1, hex2, t) {
       const r1 = parseInt(hex1.slice(1, 3), 16), g1 = parseInt(hex1.slice(3, 5), 16), b1 = parseInt(hex1.slice(5, 7), 16);
       const r2 = parseInt(hex2.slice(1, 3), 16), g2 = parseInt(hex2.slice(3, 5), 16), b2 = parseInt(hex2.slice(5, 7), 16);
@@ -797,6 +970,35 @@
       return `rgb(${r},${g},${b})`;
     }
 
+
+    // Playback functions
+    function startPlayback() {
+      if (playInterval) return;
+      btnPlay.textContent = '⏸ Pause';
+      btnPlay.classList.add('playing');
+      playInterval = setInterval(() => {
+        if (currentYear >= 2100) {
+          if (playLooping) {
+            currentYear = 2025;
+          } else {
+            stopPlayback();
+            return;
+          }
+        } else {
+          currentYear++;
+        }
+        yearSlider.value = currentYear;
+        yearDisplay.textContent = currentYear;
+        updateDashboard();
+      }, PLAY_SPEED_MS);
+    }
+
+    function stopPlayback() {
+      clearInterval(playInterval);
+      playInterval = null;
+      btnPlay.textContent = '▶ Play';
+      btnPlay.classList.remove('playing');
+    }
 
     // Event Listeners
     yearSlider.addEventListener('input', (e) => {
@@ -814,6 +1016,45 @@
       });
     });
 
+
+    // Play button wiring
+    const btnPlay = document.getElementById('btn-play');
+    const chkLoop = document.getElementById('chk-loop');
+
+    btnPlay.addEventListener('click', () => {
+      playInterval ? stopPlayback() : startPlayback();
+    });
+    chkLoop.addEventListener('change', () => { playLooping = chkLoop.checked; });
+
+    // Search / fly-to wiring
+    const searchInput = document.getElementById('search-input');
+    const searchDatalist = document.getElementById('search-datalist');
+
+    // Populate datalist with all city names
+    Object.keys(SEARCH_REGIONS).forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      searchDatalist.appendChild(opt);
+    });
+
+    function flyToRegion(label) {
+      const entry = SEARCH_REGIONS[label];
+      if (!entry) return;
+      searchInput.blur();
+      map.flyTo({ center: entry.center, zoom: entry.zoom, duration: 2200, essential: true });
+      map.once('moveend', () => {
+        setTimeout(() => {
+          const pt = map.project(entry.center);
+          const bbox = [[pt.x - 30, pt.y - 30], [pt.x + 30, pt.y + 30]];
+          const features = map.queryRenderedFeatures(bbox, { layers: ['risk-regions'] });
+          if (features.length) openRegionPopup(features[0].properties.name, entry.center);
+          searchInput.value = '';
+        }, 200);
+      });
+    }
+
+    searchInput.addEventListener('change', (e) => flyToRegion(e.target.value));
+    searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') flyToRegion(e.target.value); });
 
     // Hover card
     const hoverCard = document.getElementById('hover-card');
@@ -848,15 +1089,15 @@
     let isPulsing = false;
 
     function animate() {
-        if (isPulsing) {
-            animationTime += 0.05;
-            const pulse = (Math.sin(animationTime) + 1) / 2; // 0 to 1
-            const currentOpacity = baseOpacity + (pulse * 0.3); // pulse up to +0.3
-            if (map.getLayer('risk-regions')) {
-                map.setPaintProperty('risk-regions', 'fill-opacity', currentOpacity);
-            }
+      if (isPulsing) {
+        animationTime += 0.05;
+        const pulse = (Math.sin(animationTime) + 1) / 2; // 0 to 1
+        const currentOpacity = baseOpacity + (pulse * 0.3); // pulse up to +0.3
+        if (map.getLayer('risk-regions')) {
+          map.setPaintProperty('risk-regions', 'fill-opacity', currentOpacity);
         }
-        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
     }
     animate();
 
@@ -864,35 +1105,35 @@
     map.on('load', () => {
       // 3D Terrain
       map.addSource('mapbox-dem', {
-          'type': 'raster-dem',
-          'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
-          'tileSize': 512,
-          'maxzoom': 14
+        'type': 'raster-dem',
+        'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
+        'tileSize': 512,
+        'maxzoom': 14
       });
       map.setTerrain({ 'source': 'mapbox-dem', 'exaggeration': 1.5 });
 
       // 3D Buildings
       const layers = map.getStyle().layers;
       const labelLayerId = layers.find(
-          (layer) => layer.type === 'symbol' && layer.layout['text-field']
+        (layer) => layer.type === 'symbol' && layer.layout['text-field']
       ).id;
 
       map.addLayer(
-          {
-              'id': '3d-buildings',
-              'source': 'composite',
-              'source-layer': 'building',
-              'filter': ['==', 'extrude', 'true'],
-              'type': 'fill-extrusion',
-              'minzoom': 15,
-              'paint': {
-                  'fill-extrusion-color': '#cbd5e1',
-                  'fill-extrusion-height': ['get', 'height'],
-                  'fill-extrusion-base': ['get', 'min_height'],
-                  'fill-extrusion-opacity': 0.8
-              }
-          },
-          labelLayerId
+        {
+          'id': '3d-buildings',
+          'source': 'composite',
+          'source-layer': 'building',
+          'filter': ['==', 'extrude', 'true'],
+          'type': 'fill-extrusion',
+          'minzoom': 15,
+          'paint': {
+            'fill-extrusion-color': '#cbd5e1',
+            'fill-extrusion-height': ['get', 'height'],
+            'fill-extrusion-base': ['get', 'min_height'],
+            'fill-extrusion-opacity': 0.8
+          }
+        },
+        labelLayerId
       );
 
       // Global coastal risk heatmap (renders under the region polygons)
@@ -911,12 +1152,12 @@
           'heatmap-intensity': 1.0,
           'heatmap-color': [
             'interpolate', ['linear'], ['heatmap-density'],
-            0,    'rgba(59, 130, 246, 0)',
+            0, 'rgba(59, 130, 246, 0)',
             0.15, 'rgba(59, 130, 246, 0.45)',
             0.40, 'rgba(59, 130, 246, 0.65)',
             0.60, 'rgba(239, 159, 39, 0.70)',
             0.82, 'rgba(239, 68, 68, 0.78)',
-            1.0,  'rgba(185, 28, 28, 0.88)'
+            1.0, 'rgba(185, 28, 28, 0.88)'
           ],
           'heatmap-radius': [
             'interpolate', ['linear'], ['zoom'],
@@ -946,9 +1187,43 @@
         }
       });
 
-      // Interactivity
-      map.on('click', 'risk-regions', (e) => {
-        const regionName = e.features[0].properties.name || "Unknown Region";
+      // Flood inundation overlay
+      map.addSource('flood-zones', {
+        type: 'geojson',
+        data: 'data/floodZones.geojson'
+      });
+
+      map.addLayer({
+        id: 'flood-fill',
+        type: 'fill',
+        source: 'flood-zones',
+        filter: ['<=', ['get', 'threshold_m'], 0],
+        paint: {
+          'fill-color': [
+            'match', ['get', 'severity'],
+            'low',     'rgba(59, 130, 246, 0.22)',
+            'medium',  'rgba(37, 99, 235, 0.35)',
+            'high',    'rgba(29, 78, 216, 0.50)',
+            'extreme', 'rgba(30, 58, 138, 0.65)',
+            'rgba(59, 130, 246, 0.22)'
+          ]
+        }
+      }, 'risk-regions');
+
+      map.addLayer({
+        id: 'flood-line',
+        type: 'line',
+        source: 'flood-zones',
+        filter: ['<=', ['get', 'threshold_m'], 0],
+        paint: {
+          'line-color': 'rgba(99, 163, 255, 0.75)',
+          'line-width': 1.2,
+          'line-dasharray': [2, 3]
+        }
+      }, 'risk-regions');
+
+      // Opens region popup given a region name and map coordinate
+      function openRegionPopup(regionName, lngLat) {
         const insight = REGION_INSIGHTS[regionName] || "Coastal vulnerability increases with higher emissions scenarios.";
 
         const meanSST = interpolateValue(SST_PROJECTIONS[currentScenario].mean, currentYear);
@@ -968,21 +1243,20 @@
           </div>
         `;
 
-        const popup = new mapboxgl.Popup()
-          .setLngLat(e.lngLat)
+        new mapboxgl.Popup()
+          .setLngLat(lngLat)
           .setHTML(html)
           .addTo(map);
-          
-        // Initialize Chart.js after popup is in DOM
+
         setTimeout(() => {
           const ctx = document.getElementById('popup-chart');
           if (!ctx) return;
-          
+
           const years = [2025, 2040, 2060, 2080, 2100];
           const data1 = years.map(y => SST_PROJECTIONS['SSP1-2.6'].mean[y]);
           const data2 = years.map(y => SST_PROJECTIONS['SSP2-4.5'].mean[y]);
           const data5 = years.map(y => SST_PROJECTIONS['SSP5-8.5'].mean[y]);
-          
+
           new Chart(ctx, {
             type: 'line',
             data: {
@@ -1009,12 +1283,17 @@
                 }
               },
               scales: {
-                x: { display: true, ticks: { color: '#64748b', font: {size: 9} }, grid: {display: false} },
-                y: { display: true, ticks: { color: '#64748b', font: {size: 9} }, grid: {color: 'rgba(0,0,0,0.08)'} }
+                x: { display: true, ticks: { color: '#64748b', font: { size: 9 } }, grid: { display: false } },
+                y: { display: true, ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: 'rgba(0,0,0,0.08)' } }
               }
             }
           });
         }, 100);
+      }
+
+      // Interactivity
+      map.on('click', 'risk-regions', (e) => {
+        openRegionPopup(e.features[0].properties.name || 'Unknown Region', e.lngLat);
       });
 
       map.on('mouseenter', 'risk-regions', () => {
@@ -1047,8 +1326,8 @@
 
         const cx = e.originalEvent.clientX, cy = e.originalEvent.clientY;
         const off = 18, cw = 230, ch = 220;
-        hoverCard.style.left = (cx + off + cw > window.innerWidth  ? cx - cw - off : cx + off) + 'px';
-        hoverCard.style.top  = (cy + off + ch > window.innerHeight ? cy - ch - off : cy + off) + 'px';
+        hoverCard.style.left = (cx + off + cw > window.innerWidth ? cx - cw - off : cx + off) + 'px';
+        hoverCard.style.top = (cy + off + ch > window.innerHeight ? cy - ch - off : cy + off) + 'px';
         hoverCard.style.display = 'block';
       });
 
@@ -1070,9 +1349,13 @@
 
       const chartDefaults = {
         responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false,
-          backgroundColor: 'rgba(255,255,255,0.95)', titleColor: '#1e293b',
-          bodyColor: '#64748b', borderColor: 'rgba(0,0,0,0.08)', borderWidth: 1 } },
+        plugins: {
+          legend: { display: false }, tooltip: {
+            mode: 'index', intersect: false,
+            backgroundColor: 'rgba(255,255,255,0.95)', titleColor: '#1e293b',
+            bodyColor: '#64748b', borderColor: 'rgba(0,0,0,0.08)', borderWidth: 1
+          }
+        },
         scales: {
           x: { ticks: { color: '#64748b', font: { size: 9 }, maxTicksLimit: 10 }, grid: { color: 'rgba(0,0,0,0.06)' } },
           y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: 'rgba(0,0,0,0.06)' } }
@@ -1103,7 +1386,7 @@
 
       // --- Chart 2: History Matching (Fig. 3) ---
       const histYears = Object.keys(HADSST_HISTORICAL).map(Number);
-      const histObs   = histYears.map(y => HADSST_HISTORICAL[y]);
+      const histObs = histYears.map(y => HADSST_HISTORICAL[y]);
       const BAND = 0.176; // ±20% of 0.88°C total warming
       new Chart(document.getElementById('chart-history'), {
         type: 'line',
@@ -1135,8 +1418,10 @@
             ...chartDefaults.plugins,
             legend: {
               display: true, position: 'bottom',
-              labels: { color: '#64748b', font: { size: 9 }, boxWidth: 12, padding: 8,
-                filter: i => i.text === 'HadSST Observed' }
+              labels: {
+                color: '#64748b', font: { size: 9 }, boxWidth: 12, padding: 8,
+                filter: i => i.text === 'HadSST Observed'
+              }
             }
           },
           scales: {
@@ -1148,10 +1433,10 @@
 
       // --- Chart 3: Constrained Projections (Figs. 5 & 6) ---
       const projYears = [2025, 2040, 2060, 2080, 2100];
-      const ssp1Mean  = projYears.map(y => SST_PROJECTIONS['SSP1-2.6'].mean[y]);
+      const ssp1Mean = projYears.map(y => SST_PROJECTIONS['SSP1-2.6'].mean[y]);
       const ssp1Upper = projYears.map(y => SST_PROJECTIONS['SSP1-2.6'].upper[y]);
       const ssp1Lower = projYears.map(y => SST_PROJECTIONS['SSP1-2.6'].lower[y]);
-      const ssp2Mean  = projYears.map(y => SST_PROJECTIONS['SSP2-4.5'].mean[y]);
+      const ssp2Mean = projYears.map(y => SST_PROJECTIONS['SSP2-4.5'].mean[y]);
       const ssp2Upper = projYears.map(y => SST_PROJECTIONS['SSP2-4.5'].upper[y]);
       const ssp2Lower = projYears.map(y => SST_PROJECTIONS['SSP2-4.5'].lower[y]);
 
@@ -1161,15 +1446,23 @@
           labels: projYears,
           datasets: [
             { data: ssp1Lower, borderColor: 'transparent', pointRadius: 0, fill: false },
-            { label: 'SSP1-2.6 uncertainty', data: ssp1Upper, borderColor: 'transparent', pointRadius: 0,
-              backgroundColor: 'rgba(99,153,34,0.18)', fill: { target: '-1', above: 'rgba(99,153,34,0.18)' } },
-            { label: 'SSP1-2.6 mean (+1.24°C)', data: ssp1Mean, borderColor: '#639922', borderWidth: 2.5,
-              pointRadius: 3, pointBackgroundColor: '#639922', tension: 0.4, fill: false },
+            {
+              label: 'SSP1-2.6 uncertainty', data: ssp1Upper, borderColor: 'transparent', pointRadius: 0,
+              backgroundColor: 'rgba(99,153,34,0.18)', fill: { target: '-1', above: 'rgba(99,153,34,0.18)' }
+            },
+            {
+              label: 'SSP1-2.6 mean (+1.24°C)', data: ssp1Mean, borderColor: '#639922', borderWidth: 2.5,
+              pointRadius: 3, pointBackgroundColor: '#639922', tension: 0.4, fill: false
+            },
             { data: ssp2Lower, borderColor: 'transparent', pointRadius: 0, fill: false },
-            { label: 'SSP2-4.5 uncertainty', data: ssp2Upper, borderColor: 'transparent', pointRadius: 0,
-              backgroundColor: 'rgba(239,159,39,0.18)', fill: { target: '-1', above: 'rgba(239,159,39,0.18)' } },
-            { label: 'SSP2-4.5 mean (+1.97°C)', data: ssp2Mean, borderColor: '#EF9F27', borderWidth: 2.5,
-              pointRadius: 3, pointBackgroundColor: '#EF9F27', tension: 0.4, fill: false }
+            {
+              label: 'SSP2-4.5 uncertainty', data: ssp2Upper, borderColor: 'transparent', pointRadius: 0,
+              backgroundColor: 'rgba(239,159,39,0.18)', fill: { target: '-1', above: 'rgba(239,159,39,0.18)' }
+            },
+            {
+              label: 'SSP2-4.5 mean (+1.97°C)', data: ssp2Mean, borderColor: '#EF9F27', borderWidth: 2.5,
+              pointRadius: 3, pointBackgroundColor: '#EF9F27', tension: 0.4, fill: false
+            }
           ]
         },
         options: {
@@ -1178,8 +1471,10 @@
             ...chartDefaults.plugins,
             legend: {
               display: true, position: 'bottom',
-              labels: { color: '#64748b', font: { size: 9 }, boxWidth: 12, padding: 8,
-                filter: i => i.text && i.text.includes('mean') }
+              labels: {
+                color: '#64748b', font: { size: 9 }, boxWidth: 12, padding: 8,
+                filter: i => i.text && i.text.includes('mean')
+              }
             }
           },
           scales: {

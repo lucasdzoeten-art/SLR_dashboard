@@ -42,18 +42,45 @@ const REGION_INSIGHTS = {
   'Maldives': "As the lowest-lying nation on Earth, the Maldives faces an existential threat to its very survival.",
   'Miami / South Florida': "Porous limestone geology renders traditional sea walls ineffective, exposing millions to sunny day flooding.",
   'Nile Delta, Egypt': "Saltwater intrusion threatens to decimate the agricultural heartland supporting over 8 million people.",
-  'Tuvalu, Pacific': "An iconic story of climate displacement as rising waters force existential decisions for this island nation."
+  'Tuvalu, Pacific': "An iconic story of climate displacement as rising waters force existential decisions for this island nation.",
+
+  // Extended regions
+  'Lagos, Nigeria': "Africa's fastest-growing megacity is building into the ocean while the existing city sinks — a dangerous collision of rapid urbanisation and rising seas that threatens 15 million people.",
+  'Tokyo Bay, Japan': "Dense reclaimed-land districts like Koto and Edogawa sit below high-tide level, relying entirely on ageing seawalls not designed for 21st-century sea level projections.",
+  'São Paulo Coast, Brazil': "Brazil's largest port complex at Santos and the crowded beach cities of the Baixada Santista face amplified storm surges as Atlantic swells interact with a sea level rising faster than the global mean.",
+  'New York City, USA': "Superstorm Sandy was a preview: billions in subway tunnel and waterfront infrastructure face repeated inundation as storm surge and baseline sea level both rise across a city of 8 million.",
+  'Mumbai, India': "Built on reclaimed land barely above sea level, Mumbai's 20 million residents face compound flooding from rising seas, intensifying monsoons, and accelerating land subsidence.",
+  'Shanghai, China': "The Yangtze River Delta is sinking under rapid urbanisation while sea levels rise, threatening trillions in infrastructure and placing 26 million people in the flood risk zone.",
+  'Ho Chi Minh City, Vietnam': "Only 1–2 metres above sea level, Vietnam's economic hub faces catastrophic inundation under high-emissions pathways, with no viable managed retreat for 9 million residents.",
+  'Bangkok, Thailand': "Bangkok is sinking at up to 3 cm per year due to groundwater extraction, making relative sea level rise far faster than global averages for its 10 million residents.",
+  'Osaka, Japan': "Low-lying coastal wards in Osaka and Kobe were built on reclaimed fill and sit just metres above current high tide, with legacy seawalls designed for a lower-sea era.",
+  'Alexandria, Egypt': "A 2-metre rise would inundate 30% of Alexandria, displacing over 1.5 million people and permanently erasing the coastal cultural heritage of one of the ancient world's great cities.",
+  'New Orleans, USA': "Already below sea level in parts and still sinking, New Orleans demonstrates the enormous cost of managed retreat — and what happens when it is deferred for decades.",
+  'Venice, Italy': "The MOSE barrier buys decades, but cannot hold back a sea level that ultimately exceeds its design limits, raising the existential question of when adaptation gives way to abandonment.",
+  'Sydney, Australia': "Eastern suburbs beaches and the Parramatta River floodplain face amplified storm surges; Australia's largest city has begun a multi-billion-dollar coastal adaptation process.",
+  'Cape Town, South Africa': "Coastal erosion is accelerating along the Cape Peninsula, threatening beachfront communities and critical port infrastructure on a shoreline with limited adaptive capacity.",
+  'Buenos Aires, Argentina': "Low-lying areas along the Río de la Plata are highly vulnerable to the storm surges known locally as sudestadas, which will intensify on a rising baseline sea level.",
+  'Manila, Philippines': "One of the world's most disaster-exposed cities, Manila faces compounding risks from typhoon storm surges, land subsidence, and a sea level rising faster than global averages.",
+  'Karachi, Pakistan': "A rapidly growing city of 16 million with minimal formal flood infrastructure; its coastal mangroves — the only natural buffer — are being cleared for development.",
+  'Kolkata, India': "Perched on the Bengal delta downstream from the Sundarbans, Kolkata faces a dual threat from rising seas and altered monsoon-driven river flooding affecting 5 million at-risk residents.",
+  'Singapore': "Despite world-class urban planning, Singapore's low-lying reclaimed land and critical port infrastructure face long-term exposure as sea levels rise beyond current coastal defence design parameters.",
+  'Hong Kong': "Extensive waterfront development on reclaimed land in Victoria Harbour and the New Territories sits at low elevations, making storm surge intensification a growing billion-dollar liability.",
+  'Vancouver, Canada': "The Fraser River delta and low-lying Richmond sit near sea level, with climate projections suggesting 1-in-500-year flood events becoming far more frequent by 2100.",
+  'Rio de Janeiro, Brazil': "Favela communities along low-lying coastal areas and the shores of Guanabara Bay face disproportionate exposure to flooding with almost no formal adaptive capacity.",
+  'Dubai, UAE': "Vast swaths of Dubai's iconic Palm Jumeirah and coastal development sit barely above sea level, with limited natural defences and high replacement costs in a rapidly warming Gulf.",
+  'Incheon, South Korea': "Incheon's Songdo smart city and major international airport were built on reclaimed Yellow Sea tidal flats, placing critical infrastructure directly in the path of rising seas.",
+  'Los Angeles, USA': "Low-lying coastal communities from Long Beach to Venice Beach face erosion, beach loss, and storm surge amplification as decades of hard armoring accelerate shoreline destabilisation."
 };
 
 // Approximate HadSST.4 observed SST anomaly (°C relative to 1880-1910 baseline)
 // 5-year rolling mean smoothed — matches the paper's pre-processing approach
 const HADSST_HISTORICAL = {
   1880: -0.15, 1885: -0.13, 1890: -0.14, 1895: -0.09, 1900: -0.11,
-  1905: -0.07, 1910: -0.05, 1915: 0.01,  1920: 0.03,  1925: 0.06,
-  1930: 0.09,  1935: 0.11,  1940: 0.17,  1945: 0.17,  1950: 0.05,
-  1955: 0.01,  1960: 0.04,  1965: -0.01, 1970: 0.01,  1975: 0.04,
-  1980: 0.14,  1985: 0.19,  1990: 0.26,  1995: 0.33,  2000: 0.39,
-  2005: 0.46,  2010: 0.52,  2015: 0.68,  2020: 0.85
+  1905: -0.07, 1910: -0.05, 1915: 0.01, 1920: 0.03, 1925: 0.06,
+  1930: 0.09, 1935: 0.11, 1940: 0.17, 1945: 0.17, 1950: 0.05,
+  1955: 0.01, 1960: 0.04, 1965: -0.01, 1970: 0.01, 1975: 0.04,
+  1980: 0.14, 1985: 0.19, 1990: 0.26, 1995: 0.33, 2000: 0.39,
+  2005: 0.46, 2010: 0.52, 2015: 0.68, 2020: 0.85
 };
 // Total warming 1880→2020 ≈ 0.88°C; ±20% filter band = ±0.176°C
 
@@ -101,14 +128,14 @@ const COASTAL_RISK_POINTS = (function () {
 // Helper function to linearly interpolate values based on year
 function interpolateValue(dataObj, year) {
   const years = Object.keys(dataObj).map(Number).sort((a, b) => a - b);
-  
+
   // Exact match
   if (dataObj[year] !== undefined) return dataObj[year];
-  
+
   // Extrapolation (shouldn't happen with our 2025-2100 slider, but good practice)
   if (year <= years[0]) return dataObj[years[0]];
   if (year >= years[years.length - 1]) return dataObj[years[years.length - 1]];
-  
+
   // Interpolation
   for (let i = 0; i < years.length - 1; i++) {
     const y1 = years[i];
@@ -122,3 +149,40 @@ function interpolateValue(dataObj, year) {
   }
   return 0;
 }
+
+// Coordinate lookup for fly-to functionality
+const REGION_COORDS = {
+  'Thames Estuary, UK': [0.1, 51.5],
+  'Rotterdam / Netherlands': [4.47, 51.92],
+  'Jakarta, Indonesia': [106.84, -6.20],
+  'Bangladesh delta': [90.35, 22.35],
+  'Maldives': [73.5, 4.17],
+  'Miami / South Florida': [-80.19, 25.76],
+  'Nile Delta, Egypt': [31.0, 31.0],
+  'Tuvalu, Pacific': [179.19, -8.51],
+  'Lagos, Nigeria': [3.37, 6.45],
+  'Tokyo Bay, Japan': [139.76, 35.68],
+  'São Paulo Coast, Brazil': [-46.33, -23.96],
+  'New York City, USA': [-74.00, 40.71],
+  'Mumbai, India': [72.87, 19.07],
+  'Shanghai, China': [121.47, 31.23],
+  'Ho Chi Minh City, Vietnam': [106.66, 10.76],
+  'Bangkok, Thailand': [100.50, 13.75],
+  'Osaka, Japan': [135.50, 34.69],
+  'Alexandria, Egypt': [29.91, 31.20],
+  'New Orleans, USA': [-90.07, 29.95],
+  'Venice, Italy': [12.33, 45.43],
+  'Sydney, Australia': [151.20, -33.86],
+  'Cape Town, South Africa': [18.42, -33.92],
+  'Buenos Aires, Argentina': [-58.38, -34.60],
+  'Manila, Philippines': [120.98, 14.59],
+  'Karachi, Pakistan': [67.00, 24.86],
+  'Kolkata, India': [88.36, 22.57],
+  'Singapore': [103.81, 1.35],
+  'Hong Kong': [114.16, 22.31],
+  'Vancouver, Canada': [-123.12, 49.28],
+  'Rio de Janeiro, Brazil': [-43.17, -22.90],
+  'Dubai, UAE': [55.27, 25.20],
+  'Incheon, South Korea': [126.70, 37.45],
+  'Los Angeles, USA': [-118.24, 34.05]
+};
