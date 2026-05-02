@@ -331,11 +331,13 @@
       color: var(--text-muted);
     }
 
-    /* Flood canvas overlay */
+    /* Flood canvas overlay — sibling of #map, never inside it */
     #flood-canvas {
       position: absolute;
       top: 0;
       left: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
       z-index: 2;
       opacity: 0.72;
@@ -647,9 +649,8 @@
 
 <body>
 
-  <div id="map">
-    <canvas id="flood-canvas"></canvas>
-  </div>
+  <div id="map"></div>
+  <canvas id="flood-canvas"></canvas>
 
   <!-- Stats Bar -->
   <div id="stats-bar" class="glass-panel">
@@ -989,7 +990,7 @@
       lastFloodRender = Date.now();
 
       const w = floodCanvas.width, h = floodCanvas.height;
-      const GRID = 45;
+      const GRID = 35;
       const cellW = w / GRID, cellH = h / GRID;
 
       // Draw cells onto a temporary canvas without blur (blur per-rect is ~100x slower)
