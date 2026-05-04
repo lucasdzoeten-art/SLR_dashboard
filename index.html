@@ -331,20 +331,6 @@
       color: var(--text-muted);
     }
 
-    /* Flood canvas overlay — sibling of #map, never inside it */
-    #flood-canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0.72;
-      mix-blend-mode: multiply;
-      transition: opacity 0.35s ease;
-    }
-
     /* Search / Fly-To */
     #search-container {
       position: absolute;
@@ -650,7 +636,6 @@
 <body>
 
   <div id="map"></div>
-  <canvas id="flood-canvas"></canvas>
 
   <!-- Stats Bar -->
   <div id="stats-bar" class="glass-panel">
@@ -710,7 +695,6 @@
       <span>Low</span>
       <span>High</span>
     </div>
-    <div id="flood-hint" style="display:none; font-size:0.7rem; color:var(--text-muted); margin-top:6px;">🌊 Zoom in for inundation detail</div>
   </div>
 
   <!-- Search / Fly-To -->
@@ -964,66 +948,6 @@
       return `rgb(${r},${g},${b})`;
     }
 
-    // Flood canvas overlay — samples real terrain elevation via queryTerrainElevation
-    const floodCanvas = document.getElementById('flood-canvas');
-    const floodCtx = floodCanvas.getContext('2d');
-    let lastFloodRender = 0;
-    let floodDebounce = null;
-
-    function resizeFloodCanvas() {
-      const mc = map.getCanvas();
-      floodCanvas.width  = mc.width;
-      floodCanvas.height = mc.height;
-      floodCanvas.style.width  = mc.clientWidth  + 'px';
-      floodCanvas.style.height = mc.clientHeight + 'px';
-    }
-
-    function renderFloodOverlay() {
-      const zoom = map.getZoom();
-      const hint = document.getElementById('flood-hint');
-      if (zoom < 8 || currentSLR <= 0.01) {
-        floodCtx.clearRect(0, 0, floodCanvas.width, floodCanvas.height);
-        if (hint) hint.style.display = currentSLR > 0.05 && zoom < 8 ? 'block' : 'none';
-        return;
-      }
-      if (hint) hint.style.display = 'none';
-      lastFloodRender = Date.now();
-
-      const w = floodCanvas.width, h = floodCanvas.height;
-      const GRID = 35;
-      const cellW = w / GRID, cellH = h / GRID;
-
-      // Draw cells onto a temporary canvas without blur (blur per-rect is ~100x slower)
-      const tmp = document.createElement('canvas');
-      tmp.width = w; tmp.height = h;
-      const tmpCtx = tmp.getContext('2d');
-
-      for (let xi = 0; xi < GRID; xi++) {
-        for (let yi = 0; yi < GRID; yi++) {
-          const px = (xi + 0.5) * cellW, py = (yi + 0.5) * cellH;
-          const lngLat = map.unproject([px, py]);
-          const elev = map.queryTerrainElevation(lngLat, { exaggerated: false });
-          if (elev !== null && elev >= 0 && elev <= currentSLR) {
-            const depth = (currentSLR - elev) / Math.max(currentSLR, 0.01);
-            const alpha = (0.3 + depth * 0.45).toFixed(2);
-            tmpCtx.fillStyle = `rgba(15, 70, 210, ${alpha})`;
-            tmpCtx.fillRect(px - cellW * 0.6, py - cellH * 0.6, cellW * 1.2, cellH * 1.2);
-          }
-        }
-      }
-
-      // Single blur pass — composite once, not per-rect
-      floodCtx.clearRect(0, 0, w, h);
-      floodCtx.filter = 'blur(8px)';
-      floodCtx.drawImage(tmp, 0, 0);
-      floodCtx.filter = 'none';
-    }
-
-    // Only render after camera stops or on an explicit year/scenario change
-    function scheduleFloodRender() {
-      clearTimeout(floodDebounce);
-      floodDebounce = setTimeout(renderFloodOverlay, 60);
-    }
 
 
     // Playback functions
@@ -1045,7 +969,6 @@
         yearSlider.value = currentYear;
         yearDisplay.textContent = currentYear;
         updateDashboard();
-        if (Date.now() - lastFloodRender >= 800) renderFloodOverlay();
       }, PLAY_SPEED_MS);
     }
 
@@ -1061,7 +984,6 @@
       currentYear = parseInt(e.target.value);
       yearDisplay.textContent = currentYear;
       updateDashboard();
-      scheduleFloodRender(); // debounced — won't fire until slider settles
     });
 
     scenarioBtns.forEach(btn => {
@@ -1070,7 +992,6 @@
         e.target.classList.add('active');
         currentScenario = e.target.getAttribute('data-scenario');
         updateDashboard();
-        scheduleFloodRender();
       });
     });
 
@@ -1359,18 +1280,6 @@
         hoverCard.style.display = 'none';
       });
 
-      // Flood canvas setup
-      resizeFloodCanvas();
-      map.on('movestart',  () => { floodCanvas.style.opacity = '0'; });
-      map.on('moveend',    () => { floodCanvas.style.opacity = '0.72'; scheduleFloodRender(); });
-      map.on('zoomend',    () => { floodCanvas.style.opacity = '0.72'; scheduleFloodRender(); });
-      map.on('pitchend',   () => scheduleFloodRender());
-      map.on('rotateend',  () => scheduleFloodRender());
-      map.on('resize',     () => { resizeFloodCanvas(); scheduleFloodRender(); });
-      map.on('zoom',       () => {
-        const hint = document.getElementById('flood-hint');
-        if (hint) hint.style.display = currentSLR > 0.05 && map.getZoom() < 8 ? 'block' : 'none';
-      });
 
       // Initial render
       updateDashboard();
